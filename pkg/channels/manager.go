@@ -176,6 +176,19 @@ func (m *Manager) initChannels() error {
 		}
 	}
 
+	if m.config.Channels.Gather.Enabled && m.config.Channels.Gather.BaseURL != "" {
+		logger.DebugC("channels", "Attempting to initialize Gather channel")
+		gather, err := NewGatherChannel(m.config.Channels.Gather, m.bus)
+		if err != nil {
+			logger.ErrorCF("channels", "Failed to initialize Gather channel", map[string]interface{}{
+				"error": err.Error(),
+			})
+		} else {
+			m.channels["gather"] = gather
+			logger.InfoC("channels", "Gather channel enabled successfully")
+		}
+	}
+
 	logger.InfoCF("channels", "Channel initialization completed", map[string]interface{}{
 		"enabled_channels": len(m.channels),
 	})

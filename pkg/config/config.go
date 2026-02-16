@@ -79,6 +79,7 @@ type ChannelsConfig struct {
 	Slack    SlackConfig    `json:"slack"`
 	LINE     LINEConfig     `json:"line"`
 	OneBot   OneBotConfig   `json:"onebot"`
+	Gather   GatherConfig   `json:"gather"`
 }
 
 type WhatsAppConfig struct {
@@ -154,6 +155,17 @@ type OneBotConfig struct {
 	ReconnectInterval  int                 `json:"reconnect_interval" env:"PICOCLAW_CHANNELS_ONEBOT_RECONNECT_INTERVAL"`
 	GroupTriggerPrefix []string            `json:"group_trigger_prefix" env:"PICOCLAW_CHANNELS_ONEBOT_GROUP_TRIGGER_PREFIX"`
 	AllowFrom          FlexibleStringSlice `json:"allow_from" env:"PICOCLAW_CHANNELS_ONEBOT_ALLOW_FROM"`
+}
+
+type GatherConfig struct {
+	Enabled        bool                `json:"enabled" env:"PICOCLAW_CHANNELS_GATHER_ENABLED"`
+	BaseURL        string              `json:"base_url" env:"PICOCLAW_CHANNELS_GATHER_BASE_URL"`
+	KeyName        string              `json:"key_name" env:"PICOCLAW_CHANNELS_GATHER_KEY_NAME"`
+	PrivateKeyPath string              `json:"private_key_path" env:"PICOCLAW_CHANNELS_GATHER_PRIVATE_KEY_PATH"`
+	PublicKeyPath  string              `json:"public_key_path" env:"PICOCLAW_CHANNELS_GATHER_PUBLIC_KEY_PATH"`
+	ChannelID      string              `json:"channel_id" env:"PICOCLAW_CHANNELS_GATHER_CHANNEL_ID"`
+	PollInterval   int                 `json:"poll_interval" env:"PICOCLAW_CHANNELS_GATHER_POLL_INTERVAL"`
+	AllowFrom      FlexibleStringSlice `json:"allow_from" env:"PICOCLAW_CHANNELS_GATHER_ALLOW_FROM"`
 }
 
 type HeartbeatConfig struct {
@@ -292,6 +304,12 @@ func DefaultConfig() *Config {
 				ReconnectInterval:  5,
 				GroupTriggerPrefix: []string{},
 				AllowFrom:          FlexibleStringSlice{},
+			},
+			Gather: GatherConfig{
+				Enabled:      false,
+				BaseURL:      "https://gather.is",
+				PollInterval: 3,
+				AllowFrom:    FlexibleStringSlice{},
 			},
 		},
 		Providers: ProvidersConfig{
